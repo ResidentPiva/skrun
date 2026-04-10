@@ -87,7 +87,11 @@ export class OpenAICompatibleProvider implements LLMProvider {
 }
 
 export function createOpenAIProvider(): OpenAICompatibleProvider {
-  return new OpenAICompatibleProvider("openai", process.env.OPENAI_API_KEY ?? "");
+  return new OpenAICompatibleProvider(
+    "openai",
+    process.env.OPENAI_API_KEY ?? "",
+    process.env.OPENAI_BASE_URL
+  );
 }
 
 export function createMistralProvider(): OpenAICompatibleProvider {
